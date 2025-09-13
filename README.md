@@ -224,6 +224,85 @@ src/main/java/edu/ccrm/
 - **Exception Handling**: Custom exceptions for business logic validation
 - **Configuration Management**: Singleton configuration for application settings
 
+## Usage
+
+### Running the Application
+
+1. **Compile the application**:
+   ```bash
+   cd src/main/java
+   javac edu/ccrm/domain/*.java edu/ccrm/util/*.java edu/ccrm/config/*.java edu/ccrm/service/*.java edu/ccrm/io/*.java edu/ccrm/cli/*.java
+   ```
+
+2. **Run the application**:
+   ```bash
+   java -cp src/main/java edu.ccrm.cli.CCRMApp
+   ```
+
+3. **Run with assertions enabled**:
+   ```bash
+   java -ea -cp src/main/java edu.ccrm.cli.CCRMApp
+   ```
+
+### Sample Operations
+
+#### Student Management
+- **Add Student**: Enter student details (ID, name, email, registration number)
+- **List Students**: View all active students in tabular format
+- **Find Student**: Search by ID or registration number
+- **Update Student**: Modify student information
+
+#### Course Management
+- **Add Course**: Create courses using the Builder pattern
+- **List Courses**: View all available courses
+- **Search Courses**: Filter by department or semester using Stream API
+
+#### Enrollment Operations
+- **Enroll Student**: Enroll students in courses with validation
+- **Assign Grades**: Assign grades using the Grade enum (S, A, B, C, D, F)
+- **Generate Transcripts**: Create official transcripts with GPA calculation
+
+#### Data Operations
+- **Export Data**: Generate CSV files for students and courses
+- **Import Data**: Load data from CSV files in the `test-data` folder
+- **Create Backups**: Generate timestamped backup directories
+- **Calculate Sizes**: Use recursive methods to calculate directory sizes
+
+### Sample Data Files
+
+The `test-data` folder contains sample CSV files for testing import functionality:
+
+#### students.csv Format:
+```csv
+ID,FullName,Email,RegNo,Status,RegistrationDate
+1001,"Alice Johnson","alice.johnson@student.edu","2024001","ACTIVE","2024-01-15"
+```
+
+#### courses.csv Format:
+```csv
+CourseCode,Title,Credits,Department,Semester,InstructorID,InstructorName
+"CS101","Introduction to Programming","3","Computer Science","FALL","1","Dr. John Smith"
+```
+
+### Sample Commands Walkthrough
+
+1. **Start the application and explore the main menu**
+2. **Add a new student**: Use menu option 1 → 1
+3. **Create a course**: Use menu option 2 → 1 (demonstrates Builder pattern)
+4. **Enroll student in course**: Use menu option 3 → 1 (demonstrates exception handling)
+5. **Generate transcript**: Use menu option 6 → 1 (demonstrates polymorphism)
+6. **Export data**: Use menu option 4 → 1 (demonstrates NIO.2 file operations)
+7. **Create backup**: Use menu option 5 → 1 (demonstrates recursion and Date/Time API)
+
+### Pre-loaded Sample Data
+
+The application starts with sample data:
+- **3 Students**: Alice Johnson, Bob Wilson, Carol Brown
+- **3 Courses**: Introduction to Programming, Calculus II, Data Structures
+- **Sample Enrollments**: Students enrolled in various courses with some grades assigned
+
+This allows immediate testing of transcript generation and other features without manual data entry.
+
 ---
 
 *Developed as part of Java programming coursework demonstrating object-oriented principles, design patterns, and modern Java features.*
